@@ -10,7 +10,7 @@
 
 A platform for research scholars to:
 - Search research papers by keyword, domain, status
-- Get AI-powered expert recommendations (PES University professors)
+- Get expert recommendations from PES University faculty profiles (keyword matching)
 - Send and manage collaboration requests
 - Follow research keywords and receive email notifications via n8n
 
@@ -61,7 +61,7 @@ A platform for research scholars to:
 | Pattern | Where Applied | How |
 |---------|--------------|-----|
 | **Observer** | `PaperPublicationSubject` + `EmailNotificationObserver` | When paper is published, all subscribers following matched keywords get notified via n8n webhook |
-| **Strategy** | `RecommendationContext` + 3 strategies | UI lets user switch between KeywordMatching / AI-Powered (n8n Gemini) / Hybrid at runtime |
+| **Strategy** | `RecommendationContext` + 3 strategies | UI lets user switch between KeywordMatching / AI-Powered (n8n Gemini) / Hybrid at runtime. The AI-Powered and Hybrid strategies currently fall back to keyword matching. |
 
 ---
 
@@ -119,14 +119,14 @@ CREATE USER 'research_user'@'localhost' IDENTIFIED BY 'your_password';
 GRANT ALL PRIVILEGES ON research_collab.* TO 'research_user'@'localhost';
 ```
 
-### 2. Configure application.properties
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/research_collab
-spring.datasource.username=research_user
-spring.datasource.password=your_password
-spring.mail.username=your_gmail@gmail.com
-spring.mail.password=your_gmail_app_password
-n8n.webhook.url=https://your-ngrok-domain/webhook/research-update
+### 2. Set credentials as environment variables
+`application.properties` reads these instead of storing them:
+```bash
+export DB_USERNAME=research_user
+export DB_PASSWORD=your_password
+export MAIL_USERNAME=your_gmail@gmail.com
+export MAIL_PASSWORD=your_gmail_app_password
+export N8N_WEBHOOK_URL=https://your-ngrok-domain/webhook/research-update
 ```
 
 ### 3. Build and Run
